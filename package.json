@@ -1,0 +1,19 @@
+{
+  "name": "clinic-management",
+  "version": "1.0.0",
+  "description": "A simple clinic management system with doctor and receptionist roles using Node.js and MySQL.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "body-parser": "^1.20.3",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.2",
+    "multer": "^2.0.2",
+    "mysql2": "^3.14.3"
+  },
+  "author": "Priyanka",
+  "license": "ISC"
+}

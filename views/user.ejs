@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>User Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+  <%- include('partials/header') %>
+
+    <section id="contact" class="contact">
+      <h1 class="heading">User Dashboard</h1>
+      <h3 class="title">
+        <p style="text-align:right;">Welcome, <strong>
+            <%= username %>
+          </strong> | <a href="/logout">Logout</a></p>
+      </h3>
+      <div class="receprow">
+
+        <div class="images">
+          <table>
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Category</th>
+                <th>City</th>
+                <th>Area</th>
+                <th>Detailed Information</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% sports.forEach(sport=> { %>
+                <tr>
+                  <td>
+                    <%= sport.event %>
+                  </td>
+                  <td>
+                    <%= sport.category %>
+                  </td>
+                  <td>
+                    <%= sport.city %>
+                  </td>
+                  <td>
+                    <%= sport.area %>
+                  </td>
+                  <td>
+                    <%= sport.info %>
+                  </td>
+                  <td>
+                    <div style="padding-bottom: 10px;">
+                      <button class="update" data-id="<%= sport.id %>" data-event="<%= sport.event %>"
+                        data-category="<%= sport.category %>" data-city="<%= sport.city %>"
+                        data-area="<%= sport.area %>" data-info="<%= sport.info %>">Update</button>
+                    </div>
+                    <div>
+                      <form action="/sports/userdelete/<%= sport.id %>" method="POST"
+                        onsubmit="return confirm('Are you sure you want to delete this sport?');">
+                        <button type="submit" class="delete">Delete</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+                <% }) %>
+            </tbody>
+          </table>
+        </div>
+
+
+      </div>
+
+      <div class="row">
+
+        <!-- form images  -->
+        <div class="images">
+          <img src="./images/sport2.png?ver=<%= Date.now() %>" alt="">
+        </div>
+
+        <div class="form-container">
+          <form action="/addsport" method="POST">
+            <input type="text" placeholder="Sports event name here" name="event" id="" required>
+            <select name="category" required>
+              <option value="">Select Sports Category</option>
+              <option value="Team Sport">Team Sport(Cricket/Football)</option>
+              <option value="Water Sport">Water Sport(Swimming/Water Polo)</option>
+              <option value="Combat Sport">Combat Sport(Boxing/Martial Arts)</option>
+              <option value="Racket Sport">Racket Sport(Badminton/Racket/Tennis)</option>
+              <option value="Acrobatic Sport">Acrobatic Sport(Gymnastics)</option>
+            </select>
+            <input type="text" placeholder="City name here" name="city" id="" required>
+            <input type="number" name="area" id="pin" placeholder="Area pincode here" required>
+            <input type="textarea" placeholder="A short information here" name="info" id="" rows="5" cols="8" required>
+            <input type="submit" value="send">
+          </form>
+        </div>
+      </div>
+
+    </section>
+    <%- include('partials/footer') %>
+
+      <!-- Update Modal -->
+      <div id="updateModal" class="modal">
+        <div class="modal-content">
+          <span class="close-btn" onclick="closeModal()">&times;</span>
+          <h2>Update Sport</h2>
+          <form id="updateForm" method="POST">
+            <input type="hidden" name="id" id="sportId">
+
+            <label>Event</label>
+            <input type="text" name="event" id="sportEvent" required>
+
+            <label>Category</label>
+            <select name="category" id="sportCategory" required>
+              <option value="">Select Sports Category</option>
+              <option value="Team Sport">Team Sport (Cricket/Football)</option>
+              <option value="Water Sport">Water Sport (Swimming/Water Polo)</option>
+              <option value="Combat Sport">Combat Sport (Boxing/Martial Arts)</option>
+              <option value="Racket Sport">Racket Sport (Badminton/Tennis)</option>
+              <option value="Acrobatic Sport">Acrobatic Sport (Gymnastics)</option>
+            </select>
+
+            <label>City</label>
+            <input type="text" name="city" id="sportCity" required>
+
+            <label>Area</label>
+            <input type="text" name="area" id="sportArea" required>
+
+            <label>Detailed Information</label>
+            <textarea name="info" id="sportInfo" rows="3"></textarea>
+
+            <div class="modal-actions">
+              <button type="submit" class="btn btn-save">Save Changes</button>
+              <button type="button" class="btn btn-cancel" onclick="closeModal()">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+
+      <script>
+        const modal = document.getElementById("updateModal");
+        const updateForm = document.getElementById("updateForm");
+
+        function closeModal() {
+          modal.style.display = "none";
+        }
+
+        // Open modal & fill fields
+        document.querySelectorAll(".update").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.getElementById("sportId").value = btn.dataset.id;
+            document.getElementById("sportEvent").value = btn.dataset.event;
+            let categoryMap = {
+              "Team": "Team Sport",
+              "Water": "Water Sport",
+              "Combat": "Combat Sport",
+              "Racket": "Racket Sport",
+              "Acrobatic": "Acrobatic Sport"
+            };
+
+            let cat = btn.dataset.category.trim();
+            document.getElementById("sportCategory").value = categoryMap[cat] || cat;
+            document.getElementById("sportCity").value = btn.dataset.city;
+            document.getElementById("sportArea").value = btn.dataset.area;
+            document.getElementById("sportInfo").value = btn.dataset.info;
+
+            updateForm.action = "/sports/userupdate/" + btn.dataset.id;
+            modal.style.display = "flex";
+          });
+        });
+      </script>
+</body>
+
+</html>

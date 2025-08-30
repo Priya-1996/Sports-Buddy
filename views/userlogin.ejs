@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>SB Login</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+  <%- include('partials/header') %>
+
+    <section id="contact" class="contact">
+
+      <h1 class="heading">welcome to sports buddy</h1>
+      <h3 class="title">
+        <%= formType==='register' ? 'Register' : 'Login' %>
+      </h3>
+      <!-- <h3 class="title">you can talk to us any times,</h3> -->
+
+      <div class="row">
+
+        <!-- form images  -->
+        <div class="images">
+          <img src="./images/sport4.png" alt="">
+        </div>
+
+        <% if (formType==='login' ) { %>
+          <div class="form-container" style="padding-left: 30px;">
+
+            <form action="/ulogin" method="POST">
+              <input type="text" name="username" placeholder="Username Here" required />
+              <input type="text" name="password" placeholder="Password Here" required />
+              <button type="submit">Login</button>
+            </form>
+            <p class="link-login">Don't have an account?
+              <a href="/auth?form=register">Register here</a>
+            </p>
+
+          </div>
+
+          <% } else { %>
+            <div class="form-container" style="padding-left: 30px;">
+              <% if (typeof errorMessage !=='undefined' && errorMessage) { %>
+                <div
+                  style="background:#ffe5e5; color:#b30000; padding:10px; margin-bottom:15px; border:1px solid #b30000; border-radius:5px; text-align: center; font-size: 14px;">
+                  <%= errorMessage %>
+                </div>
+                <% } %>
+                  <form action="/uregister" method="POST">
+                    <input type="text" name="username" placeholder="Choose Username" required>
+                    <input type="text" name="password" placeholder="Choose Password" required>
+                    <input type="text" name="phone" placeholder="Enter Phone Number" required>
+                    <button type="submit">Register</button>
+                  </form>
+                  <p class="link-login">Already have an account?
+                    <a href="/auth?form=login">Login here</a>
+                  </p>
+                  <% } %>
+            </div>
+      </div>
+
+    </section>
+    <%- include('partials/footer') %>
+</body>
+
+
+</html>

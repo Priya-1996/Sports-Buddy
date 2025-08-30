@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Doctor Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <%- include('partials/header') %>
+    <section id="contact" class="contact" style="padding: 30px;">
+      <h1 class="heading">Doctor Dashboard</h1>
+      <h3 class="title">
+        <p style="text-align:right;">Welcome, <strong>
+            <%= username %>
+          </strong> | <a href="/logout">Logout</a></p>
+      </h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Token</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Consult</th>
+            <th>Prescription</th>
+            <th>Charges</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% patients.forEach(patient=> { %>
+            <tr>
+              <td>
+                <%= patient.token %>
+              </td>
+              <td>
+                <%= patient.name %>
+              </td>
+              <td>
+                <%= patient.age %>
+              </td>
+              <td>
+                <%= patient.doctor %>
+              </td>
+              <td>
+                <% if (patient.prescription) { %>
+                  <a href="/uploads/<%= patient.prescription %>" download>
+                    <button>Download</button>
+                  </a>
+                  <% } else { %>
+                    No file
+                    <% } %>
+              </td>
+              <td>₹<%= patient.charges %>
+              </td>
+            </tr>
+            <% }) %>
+        </tbody>
+      </table>
+    </section>
+    <%- include('partials/footer') %>
+</body>
+
+</html>
